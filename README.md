@@ -8,7 +8,7 @@ https://adminsharmasecureservicescausa.github.io/
 
 A single static page: `index.html`, `css/site.css`, and `favicon.svg`. There is no build step. `.nojekyll` tells GitHub Pages to publish the files as they are.
 
-The page shows the name, the GitHub account, and a list of repositories. It is dark by default, with a black base plus blue and teal metallic accents.
+The page shows the name, the GitHub account, and two grids of repositories - personal and Sharma Secure Services - ordered by most recent push, each tile with a monochrome icon. It is dark by default, with a black base plus blue and teal metallic accents.
 
 The page replaces the unused [WebOps Club personal-website template](https://github.com/The-WebOps-Club/personal-website-template) this repository was forked from. The original MIT license remains in `LICENSE`.
 

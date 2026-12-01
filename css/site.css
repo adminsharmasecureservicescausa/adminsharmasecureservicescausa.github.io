@@ -173,8 +173,13 @@ a:hover {
   text-decoration: none;
 }
 
+.icon-sprite {
+  display: none;
+}
+
 .hero {
   padding: 4rem 0 3.5rem;
+  text-align: center;
 }
 
 h1 {
@@ -199,6 +204,8 @@ h1 {
 }
 
 .handle {
+  display: flex;
+  justify-content: center;
   margin: 1.5rem 0 0;
   font-family: var(--mono);
   font-size: 0.95rem;
@@ -237,6 +244,11 @@ section {
   border-top: 1px solid var(--line);
 }
 
+.section-head {
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
 .section-label {
   margin: 0 0 0.8rem;
   font-family: var(--mono);
@@ -258,7 +270,7 @@ h2 {
 .repos {
   display: grid;
   gap: 0.9rem;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -267,16 +279,18 @@ h2 {
 .repo {
   position: relative;
   display: grid;
-  gap: 0.3rem;
+  justify-items: center;
   align-content: start;
+  gap: 0.55rem;
   height: 100%;
-  padding: 1.15rem 1.15rem 1.25rem;
+  padding: 1.25rem 0.85rem 1.3rem;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg-raised);
   box-shadow: var(--hairline);
   color: var(--ink);
+  text-align: center;
   text-decoration: none;
 }
 
@@ -296,29 +310,33 @@ h2 {
   text-decoration: none;
 }
 
-.repo-name {
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
-}
-
-.repo-path {
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-
-.repo-arrow {
-  margin-top: 0.4rem;
+.repo-icon {
+  width: 1.85rem;
+  height: 1.85rem;
   color: var(--teal-bright);
-  font-size: 0.95rem;
+  transition: color 0.18s ease;
 }
 
-.repo:hover .repo-arrow {
+.repo:hover .repo-icon,
+.repo:focus-visible .repo-icon {
   color: var(--blue-bright);
+}
+
+.repo-name {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.repo-date {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -332,7 +350,8 @@ h2 {
 }
 
 .all-repos {
-  margin: 1.5rem 0 0;
+  margin: 1.75rem 0 0;
+  text-align: center;
 }
 
 .all-repos a {
@@ -352,6 +371,24 @@ h2 {
 
 .site-footer p {
   margin: 0;
+}
+
+@media (max-width: 66rem) {
+  .repos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 52rem) {
+  .repos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 36rem) {
+  .repos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 40rem) {
